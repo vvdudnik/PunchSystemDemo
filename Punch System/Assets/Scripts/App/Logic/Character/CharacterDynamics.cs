@@ -8,57 +8,53 @@ namespace App.Logic
     {
         private CharacterBehaviour _behaviour;
 
-        
-        public float minImpactVelocity = 0.7f;    // минимальная скорость руки для учета удара
-        public float forceMultiplier = 1.5f;      // настрой чувствительность
-        public float torqueMultiplier = 0.5f;     // сколько момента крутить от удара
-        
-        public float wobbleAmplitude = 2.5f;      // амплитуда покачивания (в градусах)
-        public float wobbleSpeed = 0.8f;          // скорость колебания (Гц)
-        public float wobbleSmoothness = 2f;       // сглаживание (чем выше, тем мягче)
-        public float maxWobbleTorque = 2f;        // ограничение силы кручения
-        public Vector3 wobbleAxis = Vector3.right; // ось покачивания (можно Vector3.forward или Vector3.right)
-        private Rigidbody _rigidbody;
-        
-        private float timeOffset;
-        private Vector3 targetTorque;
+        [Header("Anchor / Spring")]
+        public Transform anchor; // точка, вокруг которой "стоит" снеговик (обычно у основания)
+
+        public float positionSpring = 200f; // жесткость возврата по позиции
+        public float positionDamper = 25f; // демпфер по позиции
+        public float rotationSpring = 40f; // жесткость возврата по вращению
+        public float rotationDamper = 5f; // демпфер по вращению
+        public float maxTiltAngle = 25f; // ограничение наклона (в градусах)
+
+        [Header("Hit Response")] public float minPunchSpeed = 1.0f; // минимальная скорость руки для удара
+        public float impulseMultiplier = 1.5f;
+
+        [Header("Idle Wobble")] public bool enableIdleWobble = true;
+        public float wobbleAngle = 10f; // амплитуда покачивания в градусах (X)
+        public float wobbleSpeed = 2f; // скорость покачивания (циклов в секунду)
+        public Vector3 wobbleAxisLocal = Vector3.forward;
+
+        private float _wobbleTime;
+        Vector3 restPosition;
+        Quaternion restRotation;
+        Vector3 anchorOffset; // смещение центра тела относительно anchor в покое
+        Rigidbody _rigidbody;
 
         public Rigidbody Rigidbody => _rigidbody;
+
+
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
-        }
 
-        void OnCollisionEnter(Collision collision)
-        {
-            if (collision.gameObject.layer != LayerMask.NameToLayer("Character"))
+            if (anchor != null)
             {
-                return;
+                // запоминаем, где находится тело относительно anchor в стартовой позе
+                anchorOffset = transform.position - anchor.position;
+                restPosition = transform.position;
+            }
+            else
+            {
+                anchorOffset = Vector3.zero;
+                restPosition = transform.position;
             }
 
-            var relativeVelocity = collision.relativeVelocity;
-            float impactSpeed = relativeVelocity.magnitude;
-
-            if (impactSpeed < minImpactVelocity) return;
-
-            // "Масса" руки/объекта
-            float otherMass = collision.rigidbody ? collision.rigidbody.mass : 1f;
-
-            // Импульс
-            float impulse = impactSpeed * otherMass * forceMultiplier;
-
-            // Точка удара
-            ContactPoint contact = collision.GetContact(0);
-            Vector3 dir = relativeVelocity.normalized;
-
-            // Добавим силу в точку удара — joint сам превратит это в раскачивание
-            _rigidbody.AddForceAtPosition(dir * impulse, contact.point, ForceMode.Impulse);
-
-            // Небольшой дополнительный крутящий момент, чтобы было живее
-            Vector3 torqueAxis = Vector3.Cross(Vector3.up, dir);
-            _rigidbody.AddTorque(torqueAxis * impulse * torqueMultiplier, ForceMode.Impulse);
+            // целевая ориентация
+            restRotation = transform.rotation;
         }
-        
+
+
         void ICharacterElement.Setup(CharacterBehaviour behaviour)
         {
             _behaviour = behaviour;
@@ -72,7 +68,7 @@ namespace App.Logic
         void ICharacterElement.Simulate(float dt)
         {
         }
-        
+
         void ICharacterElement.Deploy()
         {
             _behaviour.OnDie += OnCharacterDie;
@@ -80,38 +76,93 @@ namespace App.Logic
 
         void ICharacterElement.Reset()
         {
-           
         }
 
         void ICharacterElement.OnValidate()
         {
-            
         }
-
-
 
         public void SimulateFixed(float deltaTime)
         {
-            float angle = Mathf.Sin((Time.time + timeOffset) * wobbleSpeed) * wobbleAmplitude;
-            
-            float wobbleStrength = 40f; // покрути это значение в инспекторе
+            if (_rigidbody == null)
+            {
+                return;
+            }
+            //1. Якорение
+            Vector3 targetPos = restPosition;
 
-            Vector3 torque = wobbleAxis.normalized * (angle * Mathf.Deg2Rad * wobbleStrength);
-            // переводим в вектор силы (мелкое вращение)
-            // Vector3 torque = wobbleAxis.normalized * angle * 0.01f * _rigidbody.mass;
-            //
-            // Плавное сглаживание, чтобы не дёргалось
-            targetTorque = Vector3.Lerp(targetTorque, torque, Time.fixedDeltaTime * wobbleSmoothness);
+            if (anchor != null)
+            {
+                targetPos = anchor.position + anchorOffset;
+            }
 
-            // Ограничиваем, чтобы не переворачивался
-            if (targetTorque.magnitude > maxWobbleTorque)
-                targetTorque = targetTorque.normalized * maxWobbleTorque;
+            Vector3 posOffset = transform.position - targetPos;
+            Vector3 posVel = _rigidbody.velocity;
+            Vector3 posForce = -positionSpring * posOffset - positionDamper * posVel;
 
-            // Применяем момент кручения
-            _rigidbody.AddTorque(targetTorque, ForceMode.Acceleration);
+            _rigidbody.AddForce(posForce, ForceMode.Acceleration);
 
+
+            // =========================
+            // 2. Вращение: плавное маятниковое качание ±wobbleAngle
+            // =========================
+
+            _wobbleTime += deltaTime;
+            Quaternion baseRotation = restRotation;
+
+            // целевой угол маятника по синусоиде
+            float angle = 0f;
+
+            if (enableIdleWobble)
+            {
+                //полное колебание туда-обратно
+                float omega = Mathf.PI * 2f * wobbleSpeed;
+                angle = Mathf.Sin(_wobbleTime * omega) * wobbleAngle;
+            }
+
+            // ось наклона в мировых координатах
+            Vector3 axisWorld = transform.TransformDirection(wobbleAxisLocal.normalized);
+
+            // целевая ориентация: базовая + наклон вокруг нужной оси
+            Quaternion targetRotation = Quaternion.AngleAxis(angle, axisWorld) * baseRotation;
+
+            // вычисляем дельту между текущим и целевым поворотом
+            Quaternion current = _rigidbody.rotation;
+            Quaternion toTarget = targetRotation * Quaternion.Inverse(current);
+            toTarget.ToAngleAxis(out float deltaAngle, out Vector3 deltaAxis);
+
+            if (deltaAngle > 180f)
+            {
+                deltaAngle -= 360f;
+            }
+
+            // защита от "микро-дельт"
+            if (Mathf.Abs(deltaAngle) > 0.01f && deltaAxis != Vector3.zero)
+            {
+                // дополнительное ограничение,  чтобы вообще не выходил за разумные углы
+                float clamped = Mathf.Clamp(deltaAngle, -maxTiltAngle, maxTiltAngle);
+                float rad = clamped * Mathf.Deg2Rad;
+                Vector3 angVel = _rigidbody.angularVelocity;
+                Vector3 torque = deltaAxis.normalized * (rad * rotationSpring) - angVel * rotationDamper;
+
+                _rigidbody.AddTorque(torque, ForceMode.Acceleration);
+            }
         }
 
-        
+        public void ApplyPunch(Vector3 handVelocity, float handMass, Vector3 hitPoint)
+        {
+            Debug.LogError("!!! apply punch");
+            float speed = handVelocity.magnitude;
+            if (speed < minPunchSpeed)
+            {
+                return;
+            }
+
+            Vector3 dir = handVelocity.normalized;
+            float impulseMag = speed * handMass * impulseMultiplier;
+            Vector3 impulse = dir * impulseMag;
+
+            _rigidbody.AddForceAtPosition(impulse, hitPoint, ForceMode.Impulse);
+        }
     }
 }

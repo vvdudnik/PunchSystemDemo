@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 850016021997507149}
   - component: {fileID: 3413229691997371361}
   - component: {fileID: 7866603400966832596}
+  - component: {fileID: 2274394887958589028}
   m_Layer: 6
   m_Name: Snow Man_01
   m_TagString: Untagged
@@ -214,7 +215,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3665448684949034829}
   serializedVersion: 4
-  m_Mass: 15
+  m_Mass: 10
   m_Drag: 0.4
   m_AngularDrag: 2
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -309,14 +310,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52d5a40688bb40229573c0a7c0450cc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minImpactVelocity: 0.7
-  forceMultiplier: 1
-  torqueMultiplier: 1
-  wobbleAmplitude: 1
-  wobbleSpeed: 0.8
-  wobbleSmoothness: 2
-  maxWobbleTorque: 1.5
-  wobbleAxis: {x: 0, y: 0, z: 1}
+  anchor: {fileID: 6653074963857163266}
+  positionSpring: 100
+  positionDamper: 8
+  rotationSpring: 20
+  rotationDamper: 5
+  maxTiltAngle: 25
+  minPunchSpeed: 1
+  impulseMultiplier: 1.5
+  enableIdleWobble: 1
+  wobbleAngle: 10
+  wobbleSpeed: 1
+  wobbleAxisLocal: {x: 0, y: 0, z: 1}
+--- !u!136 &2274394887958589028
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3665448684949034829}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2
+  m_Height: 10
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4061901886764215230
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,7 +656,7 @@ Transform:
   m_GameObject: {fileID: 8195489435974268156}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -5, z: 0}
+  m_LocalPosition: {x: 0, y: -5.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -727,7 +755,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3207827992777891684}
   - component: {fileID: 5765129979670896682}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: HeadCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -764,7 +792,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

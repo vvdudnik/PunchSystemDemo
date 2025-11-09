@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 258947088}
   - component: {fileID: 258947087}
   - component: {fileID: 258947089}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: melee
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -886,26 +886,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7866603400966832596, guid: 668caeef3f091244986846c489fc2dd6, type: 3}
-      propertyPath: wobbleSpeed
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7866603400966832596, guid: 668caeef3f091244986846c489fc2dd6, type: 3}
-      propertyPath: maxWobbleTorque
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7866603400966832596, guid: 668caeef3f091244986846c489fc2dd6, type: 3}
-      propertyPath: wobbleAmplitude
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7866603400966832596, guid: 668caeef3f091244986846c489fc2dd6, type: 3}
-      propertyPath: torqueMultiplier
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7866603400966832596, guid: 668caeef3f091244986846c489fc2dd6, type: 3}
-      propertyPath: wobbleSmoothness
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -923,7 +903,7 @@ GameObject:
   - component: {fileID: 1801887627}
   - component: {fileID: 1801887626}
   - component: {fileID: 1801887628}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: melee
   m_TagString: Untagged
   m_Icon: {fileID: 0}

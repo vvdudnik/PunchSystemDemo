@@ -17,11 +17,15 @@ namespace App.Logic
 
         private float _attackCooldownTimer = 0f;
         private bool _isDamageEnabled;
+        Vector3 lastPosition;
+        Vector3 velocity;
+        private float _mass;
 
 
         public override void Setup(CharacterBehaviour behaviour)
         {
             _owner = behaviour;
+            _mass = GetComponent<Rigidbody>().mass;
         }
 
 
@@ -41,25 +45,33 @@ namespace App.Logic
             }
         }
 
-        private void OnCollisionEnter(Collision collision)
+        private void OnTriggerEnter(Collider other)
         {
-            if (_isDamageEnabled && collision.gameObject.layer == LayerMask.NameToLayer("Character"))
+            if (_isDamageEnabled && other.gameObject.layer == LayerMask.NameToLayer("Damageable"))
             {
-                var character = collision.gameObject.GetComponentInChildren<CharacterBehaviour>();
+                var character = other.gameObject.GetComponentInParent<CharacterBehaviour>();
                 if (character == null)
                 {
                     Debug.LogError(
-                        $"melee weapon :: character behaviour not found on object: {collision.gameObject.name}");
+                        $"melee weapon :: character behaviour not found on object: {other.gameObject.name}");
                     return;
                 }
                 var isEnemy = character.TeamId != _owner.TeamId;
                 if (isEnemy)
                 {
                     character.Health.ApplyDamage(_damage);
+                    Vector3 hitPoint = other.ClosestPoint(transform.position);
+                    character.Dynamics.ApplyPunch(velocity, _mass, hitPoint);
                     OnAttack?.Invoke();
                     _isDamageEnabled = false;
                 }
             }
+        }
+        
+        void FixedUpdate()
+        {
+            velocity = (transform.position - lastPosition) / Time.fixedDeltaTime;
+            lastPosition = transform.position;
         }
 
 #if UNITY_EDITOR

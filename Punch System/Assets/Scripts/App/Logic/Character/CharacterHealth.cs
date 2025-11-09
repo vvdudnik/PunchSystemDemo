@@ -78,12 +78,7 @@ namespace App.Logic
                 _character = GetComponent<CharacterBehaviour>();
             }
         }
-
-        public void ApplyHitForce(Vector3 force)
-        {
-            _character.Dynamics.Rigidbody.AddForce(force, ForceMode.Impulse);
-        }
-
+        
         public void ApplyDamage(float damage)
         {
             if (!IsAlive)
