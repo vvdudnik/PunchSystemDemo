@@ -4,7 +4,8 @@ namespace App.Logic
 {
     public class CharacterWeaponry : MonoBehaviour, ICharacterElement
     {
-        [SerializeField] private Weapon[] _weaponSlots; 
+        [SerializeField] private Weapon[] _weaponSlots;
+        [SerializeField] private float _damage = 10f;
         
         public void Setup(CharacterBehaviour behaviour)
         {
@@ -13,6 +14,7 @@ namespace App.Logic
                 foreach (var slot in _weaponSlots)
                 {
                     slot.Setup(behaviour);
+                    slot.SetDamage(_damage);
                 }
             }
         }

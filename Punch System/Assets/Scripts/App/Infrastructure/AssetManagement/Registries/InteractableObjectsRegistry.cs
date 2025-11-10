@@ -3,7 +3,7 @@ using Toolbox.Settings;
 namespace App.Infrastructure.AssetManagement.Registries
 {
     [Settings("interactable_objects_registry", "Resources/Registries")]
-    public class InteractableObjectsRegistry : ResourceLoadRegistry<InteractableObjectsId, InteractableObjectsRegistry>
+    public class InteractableObjectsRegistry : ResourceLoadRegistry<ObjectsId, InteractableObjectsRegistry>
     {
 #if UNITY_EDITOR
         [UnityEditor.MenuItem("Settings/Registries/Interactable")]

@@ -151,7 +151,6 @@ namespace App.Logic
 
         public void ApplyPunch(Vector3 handVelocity, float handMass, Vector3 hitPoint)
         {
-            Debug.LogError("!!! apply punch");
             float speed = handVelocity.magnitude;
             if (speed < minPunchSpeed)
             {

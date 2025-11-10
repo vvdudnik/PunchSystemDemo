@@ -298,6 +298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponSlots: []
+  _damage: 10
 --- !u!114 &7866603400966832596
 MonoBehaviour:
   m_ObjectHideFlags: 0

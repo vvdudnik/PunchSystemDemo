@@ -3,10 +3,9 @@ using System;
 namespace App.Infrastructure.AssetManagement.Registries
 {
     [Serializable]
-    public enum InteractableObjectsId
+    public enum ObjectsId
     {
-        Pawn = 1,
-        Connection = 2
-
+        Snowman = 1,
+        Decal = 2
     }
 }

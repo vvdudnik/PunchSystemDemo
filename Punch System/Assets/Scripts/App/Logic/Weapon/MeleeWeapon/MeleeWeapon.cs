@@ -17,8 +17,8 @@ namespace App.Logic
 
         private float _attackCooldownTimer = 0f;
         private bool _isDamageEnabled;
-        Vector3 lastPosition;
-        Vector3 velocity;
+        private Vector3 _lastPosition;
+        private Vector3 _velocity;
         private float _mass;
 
 
@@ -27,8 +27,7 @@ namespace App.Logic
             _owner = behaviour;
             _mass = GetComponent<Rigidbody>().mass;
         }
-
-
+        
         public override void SetDamage(float damage)
         {
             _damage = damage;
@@ -61,7 +60,7 @@ namespace App.Logic
                 {
                     character.Health.ApplyDamage(_damage);
                     Vector3 hitPoint = other.ClosestPoint(transform.position);
-                    character.Dynamics.ApplyPunch(velocity, _mass, hitPoint);
+                    character.Dynamics.ApplyPunch(_velocity, _mass, hitPoint);
                     OnAttack?.Invoke();
                     _isDamageEnabled = false;
                 }
@@ -70,8 +69,8 @@ namespace App.Logic
         
         void FixedUpdate()
         {
-            velocity = (transform.position - lastPosition) / Time.fixedDeltaTime;
-            lastPosition = transform.position;
+            _velocity = (transform.position - _lastPosition) / Time.fixedDeltaTime;
+            _lastPosition = transform.position;
         }
 
 #if UNITY_EDITOR

@@ -26,7 +26,7 @@ namespace App.Levels.Factories
             }
         }
 
-        void IObjectFactoryService.CreateInteractableObject(InteractableObjectsId resourceId,
+        void IObjectFactoryService.CreateInteractableObject(ObjectsId resourceId,
             Action<IObjectBehaviour> completeCallBack)
         {
             CreateObject((byte)ResourceType.InteractableObject, (short)resourceId,

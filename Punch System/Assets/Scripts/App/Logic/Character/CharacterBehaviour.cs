@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using App.Infrastructure.Extension;
+using App.Infrastructure.Objects;
 using UnityEngine;
 
 namespace App.Logic
 {
-    public class CharacterBehaviour : MonoBehaviour
+    public class CharacterBehaviour : ObjectBehaviour
     {
         [SerializeField] private CharacterDynamics _dynamics;
         [SerializeField] private CharacterHealth _health;
@@ -15,7 +16,6 @@ namespace App.Logic
         [SerializeField] private bool isHero;
         
         private readonly List<ICharacterElement> _elements = new List<ICharacterElement>();
-
         
         public event Action<CharacterBehaviour> OnDie;
         public event Action<CharacterBehaviour> OnRelease;
@@ -36,19 +36,13 @@ namespace App.Logic
         public CharacterHealth Health => _health;
         
         private bool _isValid = false;
-
-        private void Start() //FIX this
-        {
-            Setup();
-        }
-
+        
         public void Setup()
         {
             if (!isHero)
             {
                 _elements.Add(_dynamics);
             }
-            
             
             _elements.Add(_health);
             _elements.Add(_characterWeaponry);

@@ -89,7 +89,6 @@ namespace App.Logic
             CurrentHealth -= damage;
             _damageCooldownTimer = RegenerationCooldownAfterDamage;
             OnDamage?.Invoke(_character, damage);
-            
             if (CurrentHealth <= 0)
             {
                 if (IsImmortal)

@@ -7,7 +7,7 @@ namespace App.Levels.Factories
 {
     public interface IObjectFactoryService : IService
     {
-        public void CreateInteractableObject(InteractableObjectsId resourceId, Action<IObjectBehaviour> completeCallBack);
+        public void CreateInteractableObject(ObjectsId resourceId, Action<IObjectBehaviour> completeCallBack);
 
         void DestroyObject(ObjectBehaviour behaviour);
     }
