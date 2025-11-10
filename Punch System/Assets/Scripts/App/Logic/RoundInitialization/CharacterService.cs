@@ -10,7 +10,7 @@ namespace App.Logic
 {
     public class CharacterService : IInitializable, IDisposable
     {
-        private readonly Vector3 _snowmanSpawnPoint = new Vector3(-2.4f, 0.18f, -6.9f);
+        private readonly Vector3 _snowmanSpawnPoint = new Vector3(-2f, 0.5f, -6.9f);
         private readonly IObjectFactoryService _objectFactoryService;
         private CharacterBehaviour _snowman;
         

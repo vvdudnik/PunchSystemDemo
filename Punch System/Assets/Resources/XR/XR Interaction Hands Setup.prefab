@@ -573,8 +573,10 @@ MonoBehaviour:
   _health: {fileID: 7823567175756423408}
   _audio: {fileID: 8994608137125742360}
   _characterWeaponry: {fileID: 6181219239354046592}
+  _hudHealthWidget: {fileID: 0}
+  _hudDamageBehaviour: {fileID: 0}
   _teamId: 1
-  isHero: 1
+  _isHero: 1
 --- !u!114 &8994608137125742360
 MonoBehaviour:
   m_ObjectHideFlags: 0

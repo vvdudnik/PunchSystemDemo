@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using App.Infrastructure.Extension;
 using App.Infrastructure.Objects;
+using App.Logic.UI.HUD;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace App.Logic
 {
@@ -12,38 +14,45 @@ namespace App.Logic
         [SerializeField] private CharacterHealth _health;
         [SerializeField] private CharacterAudio _audio;
         [SerializeField] private CharacterWeaponry _characterWeaponry;
+        [SerializeField] private HudCharacterWidget _hudHealthWidget;
+        [SerializeField] private HudDamageBehaviour _hudDamageBehaviour;
         [SerializeField] private int _teamId;
-        [SerializeField] private bool isHero;
-        
+        [SerializeField] private bool _isHero;
+
         private readonly List<ICharacterElement> _elements = new List<ICharacterElement>();
-        
+
         public event Action<CharacterBehaviour> OnDie;
         public event Action<CharacterBehaviour> OnRelease;
 
+        public bool IsHero => _isHero;
+
         public int TeamId
         {
-            get
-            {
-                return _teamId;
-            }
-            set
-            {
-                _teamId = value;
-            }
+            get { return _teamId; }
+            set { _teamId = value; }
         }
 
         public CharacterDynamics Dynamics => _dynamics;
         public CharacterHealth Health => _health;
-        
+
         private bool _isValid = false;
-        
+
         public void Setup()
         {
-            if (!isHero)
+            if (!_isHero)
             {
                 _elements.Add(_dynamics);
+                if (_hudHealthWidget != null)
+                {
+                    _hudHealthWidget.Setup(this);
+                }
+
+                if (_hudDamageBehaviour != null)
+                {
+                    _hudDamageBehaviour.Setup(this);
+                }
             }
-            
+
             _elements.Add(_health);
             _elements.Add(_characterWeaponry);
             Debug.LogError($"!!! {this.name}");
@@ -54,7 +63,7 @@ namespace App.Logic
 
             _isValid = true;
         }
-        
+
         public void Die()
         {
             OnDie?.Invoke(this);
@@ -73,6 +82,7 @@ namespace App.Logic
             {
                 return;
             }
+
             foreach (var element in _elements)
             {
                 element.Simulate(dt);
@@ -89,7 +99,7 @@ namespace App.Logic
 
             _dynamics?.SimulateFixed(dt);
         }
-        
+
         public void Reset()
         {
             OnDie = null;
