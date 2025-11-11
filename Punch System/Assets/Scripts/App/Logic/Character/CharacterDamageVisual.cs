@@ -5,9 +5,9 @@ namespace App.Logic
 {
     public class CharacterDamageVisual : MonoBehaviour, ICharacterElement
     {
-        [SerializeField] private float _healthRatio01 = 0.7f;
+        [SerializeField] private float _healthRatio01 = 0.8f;
         [SerializeField] private float _healthRatio02 = 0.5f;
-        [SerializeField] private float _healthRatio03 = 0.1f;
+        [SerializeField] private float _healthRatio03 = 0.2f;
         [SerializeField] private GameObject[] _decalGroup;
         private CharacterHealth _health;
 
@@ -47,7 +47,7 @@ namespace App.Logic
             {
                 _decalGroup[1].SetActive(true);
             }
-            else
+            else if(healthRatio <= _healthRatio03)
             {
                 _decalGroup[2].SetActive(true);
             }

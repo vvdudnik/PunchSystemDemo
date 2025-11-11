@@ -684,9 +684,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3160564bb9bf433e852852fb8e4e5301, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _healthRatio01: 0.7
+  _healthRatio01: 0.8
   _healthRatio02: 0.5
-  _healthRatio03: 0.1
+  _healthRatio03: 0.2
   _decalGroup:
   - {fileID: 9121122109493759416}
   - {fileID: 7203863451832809966}
