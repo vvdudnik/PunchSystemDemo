@@ -61,6 +61,7 @@ namespace App.Logic
                     character.Health.ApplyDamage(_damage);
                     Vector3 hitPoint = other.ClosestPoint(transform.position);
                     character.Dynamics.ApplyPunch(_velocity, _mass, hitPoint);
+                    character.DamageVisual.ProcessDamageVisual();
                     OnAttack?.Invoke();
                     _isDamageEnabled = false;
                 }

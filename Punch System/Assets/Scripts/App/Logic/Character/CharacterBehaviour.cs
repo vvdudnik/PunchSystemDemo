@@ -13,6 +13,7 @@ namespace App.Logic
         [SerializeField] private CharacterDynamics _dynamics;
         [SerializeField] private CharacterHealth _health;
         [SerializeField] private CharacterAudio _audio;
+        [SerializeField] private CharacterDamageVisual _characterDamageVisual;
         [SerializeField] private CharacterWeaponry _characterWeaponry;
         [SerializeField] private HudCharacterWidget _hudHealthWidget;
         [SerializeField] private HudDamageBehaviour _hudDamageBehaviour;
@@ -34,6 +35,9 @@ namespace App.Logic
 
         public CharacterDynamics Dynamics => _dynamics;
         public CharacterHealth Health => _health;
+        public CharacterDamageVisual DamageVisual => _characterDamageVisual;
+        
+        
 
         private bool _isValid = false;
 
@@ -42,6 +46,8 @@ namespace App.Logic
             if (!_isHero)
             {
                 _elements.Add(_dynamics);
+                _elements.Add(_characterDamageVisual);
+
                 if (_hudHealthWidget != null)
                 {
                     _hudHealthWidget.Setup(this);

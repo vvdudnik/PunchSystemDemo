@@ -18,9 +18,10 @@ namespace App.Logic.DI
                 .BindInterfacesAndSelfTo<CharacterService>()
                 .AsSingle()
                 .NonLazy();
-            
+            var position01 = new Vector3(-0.31f, -1.08f, 0.5f);
+            var position02 = new Vector3(-2.3f, -1.08f, -6.7f);
             var vrGameObject = Container.InstantiatePrefab(VRToolSetPrefab);
-            vrGameObject.transform.position = new Vector3(-2.3f, -1.08f, -6.7f);
+            vrGameObject.transform.position = position01;
             Container.InjectGameObject(vrGameObject);
 
             var heroCharacter = vrGameObject.GetComponentInChildren<CharacterBehaviour>();

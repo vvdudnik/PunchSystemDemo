@@ -572,6 +572,7 @@ MonoBehaviour:
   _dynamics: {fileID: 0}
   _health: {fileID: 7823567175756423408}
   _audio: {fileID: 8994608137125742360}
+  _characterDamageVisual: {fileID: 0}
   _characterWeaponry: {fileID: 6181219239354046592}
   _hudHealthWidget: {fileID: 0}
   _hudDamageBehaviour: {fileID: 0}
