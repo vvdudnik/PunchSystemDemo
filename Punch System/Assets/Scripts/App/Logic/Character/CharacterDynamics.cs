@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace App.Logic
 {
@@ -26,12 +25,19 @@ namespace App.Logic
         public Vector3 wobbleAxisLocal = Vector3.forward;
 
         private float _wobbleTime;
-        Vector3 restPosition;
-        Quaternion restRotation;
-        Vector3 anchorOffset; // смещение центра тела относительно anchor в покое
-        Rigidbody _rigidbody;
+        private Vector3 _restPosition;
+        private Quaternion _restRotation;
+        private Vector3 _anchorOffset; // смещение центра тела относительно anchor в покое
+        private Rigidbody _rigidbody;
 
         public Rigidbody Rigidbody => _rigidbody;
+
+        [Header("Destroy Dynamics")] 
+        [SerializeField] private GameObject[] _parts;
+        [SerializeField] private float explosionForce = 5f;
+        [SerializeField] private float explosionRadius = 2f;
+        [SerializeField] private float upwardsModifier = 0.5f;
+        [SerializeField] private float destroyDelay = 5f;
 
 
         private void Awake()
@@ -41,28 +47,30 @@ namespace App.Logic
             if (anchor != null)
             {
                 // запоминаем, где находится тело относительно anchor в стартовой позе
-                anchorOffset = transform.position - anchor.position;
-                restPosition = transform.position;
+                _anchorOffset = transform.position - anchor.position;
+                _restPosition = transform.position;
             }
             else
             {
-                anchorOffset = Vector3.zero;
-                restPosition = transform.position;
+                _anchorOffset = Vector3.zero;
+                _restPosition = transform.position;
             }
 
             // целевая ориентация
-            restRotation = transform.rotation;
+            _restRotation = transform.rotation;
         }
 
 
         void ICharacterElement.Setup(CharacterBehaviour behaviour)
         {
             _behaviour = behaviour;
+            _rigidbody.isKinematic = false;
         }
 
         private void OnCharacterDie(CharacterBehaviour behaviour)
         {
-            //
+            _rigidbody.isKinematic = true;
+            AddPhysicsForParts();
         }
 
         void ICharacterElement.Simulate(float dt)
@@ -89,11 +97,11 @@ namespace App.Logic
                 return;
             }
             //1. Якорение
-            Vector3 targetPos = restPosition;
+            Vector3 targetPos = _restPosition;
 
             if (anchor != null)
             {
-                targetPos = anchor.position + anchorOffset;
+                targetPos = anchor.position + _anchorOffset;
             }
 
             Vector3 posOffset = transform.position - targetPos;
@@ -108,7 +116,7 @@ namespace App.Logic
             // =========================
 
             _wobbleTime += deltaTime;
-            Quaternion baseRotation = restRotation;
+            Quaternion baseRotation = _restRotation;
 
             // целевой угол маятника по синусоиде
             float angle = 0f;
@@ -162,6 +170,14 @@ namespace App.Logic
             Vector3 impulse = dir * impulseMag;
 
             _rigidbody.AddForceAtPosition(impulse, hitPoint, ForceMode.Impulse);
+        }
+        
+        private void AddPhysicsForParts()
+        {
+            foreach (var go in _parts)
+            {
+                go.AddComponent<Rigidbody>();
+            }
         }
     }
 }

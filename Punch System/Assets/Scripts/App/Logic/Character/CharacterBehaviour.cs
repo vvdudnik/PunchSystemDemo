@@ -116,5 +116,15 @@ namespace App.Logic
                 element.Reset();
             }
         }
+        
+        public void Deploy()
+        {
+            foreach (var element in _elements)
+            {
+                element.Deploy();
+            }
+        }
+
+
     }
 }

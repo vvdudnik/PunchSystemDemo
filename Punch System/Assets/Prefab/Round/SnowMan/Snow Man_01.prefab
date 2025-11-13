@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8876394315480710914}
   - component: {fileID: 5554838901849776020}
   - component: {fileID: 4459508233866380640}
+  - component: {fileID: 2244720896359597229}
   m_Layer: 6
   m_Name: L_Hand
   m_TagString: Untagged
@@ -83,6 +84,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &2244720896359597229
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803593840777154953}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.8798156
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2712207739850145466
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,6 +116,7 @@ GameObject:
   - component: {fileID: 3383924465724480515}
   - component: {fileID: 6986496334394085116}
   - component: {fileID: 6049908836215203340}
+  - component: {fileID: 2233827159210672498}
   m_Layer: 6
   m_Name: Body_Lower
   m_TagString: Untagged
@@ -166,6 +189,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &2233827159210672498
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2712207739850145466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.0478501
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3665448684949034829
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +225,7 @@ GameObject:
   - component: {fileID: 850016021997507149}
   - component: {fileID: 3413229691997371361}
   - component: {fileID: 7866603400966832596}
-  - component: {fileID: 2274394887958589028}
+  - component: {fileID: 5565949004806677165}
   m_Layer: 6
   m_Name: Snow Man_01
   m_TagString: Untagged
@@ -328,7 +372,18 @@ MonoBehaviour:
   wobbleAngle: 10
   wobbleSpeed: 1
   wobbleAxisLocal: {x: 0, y: 0, z: 1}
---- !u!136 &2274394887958589028
+  _parts:
+  - {fileID: 2712207739850145466}
+  - {fileID: 8452830780847104369}
+  - {fileID: 5090330296217927010}
+  - {fileID: 4790501020370050608}
+  - {fileID: 1803593840777154953}
+  - {fileID: 4061901886764215230}
+  explosionForce: 5
+  explosionRadius: 2
+  upwardsModifier: 0.5
+  destroyDelay: 5
+--- !u!136 &5565949004806677165
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -345,10 +400,10 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 2
-  m_Height: 10
+  m_Height: 10.38
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4061901886764215230
@@ -362,6 +417,7 @@ GameObject:
   - component: {fileID: 4819795065965660561}
   - component: {fileID: 3743789027493137436}
   - component: {fileID: 100164313950611163}
+  - component: {fileID: 865417201057694595}
   m_Layer: 6
   m_Name: R_Hand
   m_TagString: Untagged
@@ -434,6 +490,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &865417201057694595
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4061901886764215230}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.9077084
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4790501020370050608
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,6 +522,7 @@ GameObject:
   - component: {fileID: 6003969238883749748}
   - component: {fileID: 3381617883855105648}
   - component: {fileID: 8670170568204554823}
+  - component: {fileID: 910830418261876141}
   m_Layer: 6
   m_Name: Head
   m_TagString: Untagged
@@ -517,6 +595,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &910830418261876141
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4790501020370050608}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5749836
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5090330296217927010
 GameObject:
   m_ObjectHideFlags: 0
@@ -528,6 +627,7 @@ GameObject:
   - component: {fileID: 6842420401410822047}
   - component: {fileID: 3095234210250874201}
   - component: {fileID: 1574275289788939721}
+  - component: {fileID: 3091678764036479371}
   m_Layer: 6
   m_Name: Hat
   m_TagString: Untagged
@@ -600,6 +700,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &3091678764036479371
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5090330296217927010}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.84843457
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6567027211783013047
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,6 +925,7 @@ GameObject:
   - component: {fileID: 46934009507109442}
   - component: {fileID: 2367949222156682532}
   - component: {fileID: 1390144805485075018}
+  - component: {fileID: 5551662549307915668}
   m_Layer: 6
   m_Name: Body_Stomach
   m_TagString: Untagged
@@ -876,6 +998,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &5551662549307915668
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8452830780847104369}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.6360115
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8764188072372934350
 GameObject:
   m_ObjectHideFlags: 0

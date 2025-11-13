@@ -39,6 +39,7 @@ namespace App.Logic
         {
             snowman.transform.position = snowmanSpawnPoint;
             snowman.Setup();
+            snowman.Deploy();
             _snowman = snowman;
         }
         
