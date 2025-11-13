@@ -323,7 +323,7 @@ MonoBehaviour:
   rotationDamper: 5
   maxTiltAngle: 25
   minPunchSpeed: 1
-  impulseMultiplier: 1.5
+  impulseMultiplier: 2.5
   enableIdleWobble: 1
   wobbleAngle: 10
   wobbleSpeed: 1

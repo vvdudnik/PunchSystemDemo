@@ -7,6 +7,7 @@ namespace App.Logic
     {
         [SerializeField] private Collider _weaponCollider;
         [SerializeField] private float _attackCooldownDuration = 3f;
+        [SerializeField] private ParticleSystem _hitFx;
 
         private float _damage = 10f;
         private CharacterBehaviour _owner;
@@ -62,6 +63,7 @@ namespace App.Logic
                     Vector3 hitPoint = other.ClosestPoint(transform.position);
                     character.Dynamics.ApplyPunch(_velocity, _mass, hitPoint);
                     character.DamageVisual.ProcessDamageVisual();
+                    ShowFx();
                     OnAttack?.Invoke();
                     _isDamageEnabled = false;
                 }
@@ -72,6 +74,12 @@ namespace App.Logic
         {
             _velocity = (transform.position - _lastPosition) / Time.fixedDeltaTime;
             _lastPosition = transform.position;
+        }
+
+        private void ShowFx()
+        {
+            _hitFx.Clear();
+            _hitFx.Play();
         }
 
 #if UNITY_EDITOR
