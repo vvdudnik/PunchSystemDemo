@@ -1,8 +1,6 @@
 ﻿using System;
 using App.Infrastructure.AssetManagement.Registries;
 using App.Levels.Factories;
-using App.Logic.DI;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 

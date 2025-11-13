@@ -34,7 +34,6 @@ public class HudCharacterWidget : MonoBehaviour
 
         public void Setup(CharacterBehaviour character)
         {
-            Debug.LogError("progress bar setup");
             _character = character;
             Hide(true);
         }

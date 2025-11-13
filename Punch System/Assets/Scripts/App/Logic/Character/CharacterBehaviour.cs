@@ -36,6 +36,7 @@ namespace App.Logic
         public CharacterDynamics Dynamics => _dynamics;
         public CharacterHealth Health => _health;
         public CharacterDamageVisual DamageVisual => _characterDamageVisual;
+        public CharacterWeaponry CharacterWeaponry => _characterWeaponry;
         
         
 
@@ -61,6 +62,7 @@ namespace App.Logic
 
             _elements.Add(_health);
             _elements.Add(_characterWeaponry);
+            _elements.Add(_audio);
             Debug.LogError($"!!! {this.name}");
             foreach (var element in _elements)
             {

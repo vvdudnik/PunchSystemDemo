@@ -6,9 +6,13 @@ namespace App.Logic
     {
         [SerializeField] private Weapon[] _weaponSlots;
         [SerializeField] private float _damage = 10f;
-        
+        private CharacterBehaviour _character;
+
+        public Weapon[] Weapons => _weaponSlots;
+
         public void Setup(CharacterBehaviour behaviour)
         {
+            _character = behaviour;
             if (_weaponSlots != null)
             {
                 foreach (var slot in _weaponSlots)

@@ -9,6 +9,9 @@ namespace App.Logic.DI
     public class RoundSceneInstaller : MonoInstaller<RoundSceneInstaller>
     {
         public GameObject VRToolSetPrefab;
+        
+        [Header("Audio")]
+        public AudioClip BackgroundClip;
 
         public override void InstallBindings()
         {
@@ -18,6 +21,13 @@ namespace App.Logic.DI
                 .BindInterfacesAndSelfTo<CharacterService>()
                 .AsSingle()
                 .NonLazy();
+            
+            Container
+                .BindInterfacesAndSelfTo<GlobalAudioService>()
+                .AsSingle()
+                .WithArguments(BackgroundClip)
+                .NonLazy();
+            
             var position01 = new Vector3(-0.31f, -1.08f, 0.5f);
             var position02 = new Vector3(-2.3f, -1.08f, -6.7f);
             var vrGameObject = Container.InstantiatePrefab(VRToolSetPrefab);
@@ -26,14 +36,10 @@ namespace App.Logic.DI
 
             var heroCharacter = vrGameObject.GetComponentInChildren<CharacterBehaviour>();
             heroCharacter.Setup();
-            // var toolManager = vrGameObject.GetComponentInChildren<ToolManager>();
+            heroCharacter.Deploy();
 
             Container.Bind<CharacterBehaviour>().FromInstance(heroCharacter);
-            // Container.Bind<ToolManager>().FromInstance(toolManager);
-            
-            // AppLauncher appLauncher =
-            //     Container.InstantiatePrefabForComponent<AppLauncher>(VRToolSetPrefab);
-            // Container.Bind<AppLauncher>().FromInstance(appLauncher);
+
 
         }
     }
