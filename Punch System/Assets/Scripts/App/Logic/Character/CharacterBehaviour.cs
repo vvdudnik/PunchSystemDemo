@@ -4,7 +4,6 @@ using App.Infrastructure.Extension;
 using App.Infrastructure.Objects;
 using App.Logic.UI.HUD;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace App.Logic
 {
