@@ -129,7 +129,7 @@ public class HudDamageBehaviour : MonoBehaviour
                 {
                     IsBusy = true,
                     Label = GetLabel(intDamage),
-                    FinalPositionShift = new Vector2(Random.Range(-1, 2)*5f, Random.Range(1, 3))*5f
+                    FinalPositionShift = new Vector2(Random.Range(-1, 2)*3f, Random.Range(1, 3))*3f
                 };
                 _labelSlots.Add(slot);
             }
@@ -191,7 +191,7 @@ public class HudDamageBehaviour : MonoBehaviour
             else
             {
                 var labelGameObject =
-                    Instantiate(_labelPrefab, Vector3.zero, Quaternion.identity, _container.transform);
+                    Instantiate(_labelPrefab, Vector3.zero, Quaternion.Euler(0, 180f, 0), _container.transform);
                 result = labelGameObject.GetComponent<TextMeshProUGUI>();
                 result.text = $"{value}";
                 result.color = _textColor;
